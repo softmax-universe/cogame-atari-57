@@ -224,7 +224,7 @@ jobs:
                       "id": "msg_ci_" + uuid.uuid4().hex[:8],
                       "type": "message",
                       "role": "assistant",
-                      "model": body.get("model", "anthropic/claude-haiku-4.5"),
+                      "model": body.get("model", "anthropic/claude-haiku-5.5"),
                       "content": [{"type": "text", "text": json.dumps({"mode": "hunt"})}],
                       "stop_reason": "end_turn",
                       "usage": {"input_tokens": 12, "output_tokens": 4},

@@ -154,7 +154,7 @@ proc testHostedPromptRoute() =
   let oldEndpoint = getEnv("COWORLD_LLM_ENDPOINT")
   let oldModel = getEnv("COWORLD_LLM_MODEL")
   putEnv("COWORLD_LLM_ENDPOINT", "http://127.0.0.1:9100/")
-  putEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-4.5")
+  putEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-5.5")
   let request = newLlmClient().requestFor("rules", "private view", 0, defaultGameConfig().maxOutputTokens)
   check(request.url == "http://127.0.0.1:9100/v1/messages",
         "the hosted prompt bypasses the model sidecar")
@@ -164,7 +164,7 @@ proc testHostedPromptRoute() =
         request.headers["x-api-key"].len == 0,
         "the sidecar request carries a provider credential")
   let body = parseJson(request.body)
-  check(body["model"].getStr() == "anthropic/claude-haiku-4.5" and
+  check(body["model"].getStr() == "anthropic/claude-haiku-5.5" and
         not body.hasKey("anthropic_version"),
         "the hosted player did not use the uploaded model")
   putEnv("COWORLD_LLM_ENDPOINT", oldEndpoint)

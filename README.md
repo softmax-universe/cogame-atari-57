@@ -47,7 +47,7 @@ for a hosted prompt policy:
 ```bash
 coworld upload-policy coworld-atari-57:latest --name my-atari-57 \
   --run /bin/atari-57-player --secret-env PLAYER_PROMPT="<your strategy>" \
-  --use-llm --llm-model anthropic/claude-haiku-4.5
+  --use-llm --llm-model anthropic/claude-haiku-5.5
 ```
 
 Prompt players use `COWORLD_LLM_ENDPOINT` and `COWORLD_LLM_MODEL`.
